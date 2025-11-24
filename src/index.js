@@ -1,4 +1,4 @@
-const { Client, GatewayIntentBits } = require('discord.js');
+const { Client, GatewayIntentBits, EmbedBuilder } = require('discord.js');
 require('dotenv').config();
 
 const client = new Client({
@@ -17,12 +17,24 @@ client.on("messageCreate", async message => {
   if (message.author.bot) return;
 
   if (message.content.toLowerCase() === "/verify") {
-    message.reply(
-`Rewards to claim;
-🫶🏻
-Hello there!!🫶🏻
-If you wanna get verified, you have to go to the "Verify" channel right on top of all server channels on your screen!! (No Access) you're gonna have to enter your email and roblox username in order to make it work, and then go to Volleyball Legends 「🤖」 bot-commands`
-    );
+
+    const embed = new EmbedBuilder()
+      .setTitle("Rewards to claim 🫶🏻")
+      .setDescription(
+`Hello there!! 🫶🏻
+
+If you wanna get verified, you have to go to the **"Verify"** channel right on top of all server channels on your screen!  
+*(No Access)*
+
+You're gonna have to enter your **email** and **Roblox username** in order to make it work.
+
+After that, go to **Volleyball Legends「🤖」 bot-commands** to finish the process.`
+      )
+      .setColor("#ff66cc")
+      .setFooter({ text: "Verification System" })
+      .setTimestamp();
+
+    message.reply({ embeds: [embed] });
   }
 });
 
